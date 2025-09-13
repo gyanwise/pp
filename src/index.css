@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PeoplePower.in Design System - Government/Civic Platform
+All colors MUST be HSL. Trust-inspiring, professional design.
+*/
+
+@layer base {
+  :root {
+    /* Core Government Colors */
+    --background: 0 0% 100%;
+    --foreground: 215 27% 32%;
+    
+    /* Government Blue Theme */
+    --primary: 213 93% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 213 93% 85%;
+    --primary-dark: 213 93% 35%;
+    
+    /* Trust & Success Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 58%;
+    --warning-foreground: 0 0% 100%;
+    --error: 0 84% 58%;
+    --error-foreground: 0 0% 100%;
+    
+    /* Neutral Government Greys */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 27% 32%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 27% 32%;
+    
+    /* Secondary Colors */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 27% 32%;
+    --accent: 213 93% 85%;
+    --accent-foreground: 213 93% 35%;
+    
+    /* Destructive */
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Ring and Radius */
+    --ring: 213 93% 48%;
+    --radius: 0.5rem;
+    
+    /* Government Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213 93% 48%), hsl(213 93% 65%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 93% 48%), hsl(213 93% 35%));
+    --gradient-trust: linear-gradient(180deg, hsl(0 0% 100%), hsl(213 93% 98%));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 12px hsl(213 93% 48% / 0.1);
+    --shadow-hero: 0 8px 32px hsl(213 93% 48% / 0.2);
+    
+    /* Sidebar (for admin) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 27% 32%;
+    --sidebar-primary: 213 93% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 215 27% 32%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 213 93% 48%;
+  }
+
+  .dark {
+    --background: 215 27% 10%;
+    --foreground: 0 0% 95%;
+    --card: 215 27% 15%;
+    --card-foreground: 0 0% 95%;
+    --popover: 215 27% 15%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 213 93% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 27% 20%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 215 27% 20%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 213 93% 25%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 27% 25%;
+    --input: 215 27% 25%;
+    --ring: 213 93% 58%;
+    --sidebar-background: 215 27% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 213 93% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 27% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 215 27% 25%;
+    --sidebar-ring: 213 93% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  /* Modern Government Button Styles */
+  .btn-government {
+    @apply bg-gradient-to-r from-primary to-primary-dark text-primary-foreground hover:from-primary-dark hover:to-primary transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95 font-semibold;
+  }
+  
+  .btn-trust {
+    @apply bg-white text-primary border-2 border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 shadow-md hover:shadow-lg active:scale-95 font-semibold;
+  }
+  
+  /* Responsive CTA Styles */
+  .cta-primary {
+    @apply bg-gradient-to-r from-primary via-primary-dark to-primary text-primary-foreground hover:from-primary-dark hover:via-primary hover:to-primary-dark transition-all duration-500 shadow-xl hover:shadow-2xl transform hover:scale-105 active:scale-95 font-bold text-center;
+  }
+  
+  .cta-secondary {
+    @apply bg-gradient-to-r from-transparent to-transparent border-2 border-primary text-primary hover:bg-gradient-to-r hover:from-primary hover:to-primary-dark hover:text-primary-foreground transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 font-semibold;
+  }
+  
+  /* Trust Cards */
+  .trust-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-sm hover:shadow-md transition-all duration-200;
+  }
+  
+  /* Hero Gradient */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Status Badges */
+  .status-pending {
+    @apply bg-warning text-warning-foreground;
+  }
+  
+  .status-progress {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .status-resolved {
+    @apply bg-success text-success-foreground;
+  }
+  
+  /* Professional Animations */
+  .government-fade-in {
+    animation: fadeInUp 0.6s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* SLA Timer Animation */
+  .sla-timer {
+    animation: pulseTimer 2s infinite;
+  }
+  
+  @keyframes pulseTimer {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+  
+  /* Professional Card Hover */
+  .professional-card {
+    @apply transition-all duration-300 hover:shadow-lg hover:scale-[1.02];
+  }
+
+  /* Enhanced animations */
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px hsl(var(--primary)/0.3);
+    }
+    to {
+      box-shadow: 0 0 20px hsl(var(--primary)/0.6);
+    }
+  }
+  
+  /* Mobile-first responsive design */
+  .text-responsive {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+  
+  .heading-responsive {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl;
+  }
+  
+  /* Mobile navigation improvements */
+  .mobile-nav-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Touch-friendly button sizing */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Responsive grid utilities */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+  
+  .grid-admin {
+    @apply grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4;
+  }
+  
+  /* Mobile-optimized spacing */
+  .container-mobile {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Enhanced floating elements for mobile */
+  .floating-mobile {
+    @apply fixed bottom-4 right-4 sm:bottom-6 sm:right-6;
+  }
+  
+  /* Mobile table responsiveness */
+  .table-mobile {
+    @apply text-xs sm:text-sm;
+  }
+  
+  /* Better touch targets for mobile */
+  .btn-mobile {
+    @apply px-4 py-3 text-base min-h-[44px] touch-manipulation;
+  }
+  
+  /* Mobile-specific animations */
+  @media (max-width: 768px) {
+    .hover-scale {
+      @apply hover:scale-100 active:scale-95;
+    }
+  }
+  
+  /* Safe area support for mobile devices */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
